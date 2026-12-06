@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rifa solidária — tia Naula</title>
+  <style>
+    :root {
+      --paper: #f3eef6;
+      --card: #fffbfe;
+      --ink: #2a2440;
+      --muted: #6e6580;
+      --line: #e4dced;
+      --accent: #5c4d86;
+      --accent-soft: #efe8f7;
+      --taken: #5c4d86;
+      --taken-ink: #fffbfe;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      line-height: 1.45;
+    }
+
+    .folha {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 22px 18px;
+    }
+
+    .topo {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .retrato {
+      width: 172px;
+      height: 172px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 30%;
+      flex: none;
+    }
+
+    .olho {
+      margin: 0;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 6px 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      font-size: 34px;
+      line-height: 1.15;
+    }
+
+    .lead {
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+
+    .fatos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .fato {
+      background: var(--accent-soft);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
+    .fato span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .fato strong { font-size: 15px; }
+
+    .pix {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .pix p { margin: 0; font-size: 14px; }
+    .pix .quem { font-weight: 650; }
+
+    .chave {
+      font-family: ui-monospace, monospace;
+      font-size: 15px;
+    }
+
+    #copiar.copiado {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .aviso-copia {
+      font-size: 13px;
+      color: var(--accent);
+      min-height: 1em;
+    }
+
+    .barra {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin: 16px 0 12px;
+    }
+
+    .contagem {
+      margin-right: auto;
+      font-size: 14px;
+    }
+
+    button {
+      font: inherit;
+      font-size: 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    button.principal {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .erro {
+      color: var(--accent);
+      font-size: 14px;
+      margin: 0 0 12px;
+    }
+
+    .grade {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    .num {
+      position: relative;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 8px;
+      min-height: 42px;
+      padding: 6px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .num .n {
+      font-variant-numeric: tabular-nums;
+      font-weight: 650;
+      font-size: 14px;
+    }
+
+    .num.ocupado {
+      background: var(--taken);
+      border-color: var(--taken);
+      color: var(--taken-ink);
+    }
+
+    .dica-nome {
+      display: none;
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 6px);
+      transform: translateX(-50%);
+      z-index: 3;
+      width: max-content;
+      max-width: 220px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: white;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.3;
+      text-align: center;
+      white-space: normal;
+      pointer-events: none;
+    }
+
+    .num.ocupado:hover .dica-nome,
+    .num.ocupado:focus-visible .dica-nome,
+    .num.ocupado.mostra .dica-nome {
+      display: block;
+    }
+
+    .tocado {
+      margin: -4px 0 12px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .lista {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px 8px;
+    }
+
+    .lista h2 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .lista table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+
+    .lista th,
+    .lista td {
+      text-align: left;
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lista th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .lista td:first-child,
+    .lista th:first-child {
+      font-variant-numeric: tabular-nums;
+      width: 90px;
+    }
+
+    .vazio { color: var(--muted); margin: 4px 0 12px; }
+
+    .escondido { display: none; }
+
+    .painel {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(42, 36, 64, 0.35);
+    }
+
+    .painel.escondido { display: none; }
+
+    .painel-caixa {
+      width: min(420px, 100%);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .painel-caixa h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .painel label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .painel input,
+    .painel textarea {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .painel textarea {
+      min-height: 120px;
+      font-family: ui-monospace, monospace;
+      font-size: 13px;
+    }
+
+    .painel .aviso-form {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .painel .erro-form {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .painel .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .folha { padding: 12px 12px 40px; }
+      header { padding: 16px 14px 14px; }
+
+      .topo {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+      }
+
+      .retrato { width: 148px; height: 148px; }
+      h1 { font-size: 30px; }
+      .lead { margin-bottom: 12px; }
+      .fatos { width: 100%; }
+      .fato { padding: 8px 4px; }
+      .fato strong { font-size: 14px; }
+
+      .pix {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 10px;
+      }
+
+      .chave { display: block; margin-top: 4px; }
+      #copiar { width: 100%; }
+
+      .barra {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .contagem { margin-right: 0; text-align: center; }
+      button.principal { width: 100%; }
+
+      .grade { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+      .num { min-height: 44px; }
+      .num .n { font-size: 13px; }
+
+      .dica-nome {
+        top: calc(100% + 6px);
+        bottom: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="folha">
+    <header>
+      <div class="topo">
+        <img class="retrato" src="tia-naula.png" alt="Tia Naula">
+        <div>
+          <p class="olho">Rifa solidária</p>
+          <h1>Vamos ajudar a tia Naula</h1>
+          <p class="lead">Sua contribuição faz diferença no apoio às despesas médicas.</p>
+          <div class="fatos">
+            <div class="fato"><span>Prêmio</span><strong>R$ 300,00</strong></div>
+            <div class="fato"><span>Cada número</span><strong>R$ 20,00</strong></div>
+            <div class="fato"><span>Comprados</span><strong id="comprados">0 de 300</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="pix">
+        <p>Pix no PicPay · <span class="quem">Sebastiana Oliveira Mesquita</span> · <span class="chave">+55 85 99150-1333</span></p>
+        <button type="button" id="copiar">Copiar chave</button>
+        <span class="aviso-copia" id="aviso"></span>
+      </div>
+    </header>
+
+    <div class="barra">
+      <p class="contagem" id="contagem">Carregando números…</p>
+      <button type="button" class="principal" id="alternar">Quem já comprou</button>
+    </div>
+    <p class="erro escondido" id="erro"></p>
+    <p class="tocado escondido" id="tocado"></p>
+
+    <div class="grade" id="grade"></div>
+
+    <section class="lista escondido" id="lista">
+      <h2>Quem já comprou</h2>
+      <div id="lista-corpo"></div>
+    </section>
+  </main>
+
+  <div id="painel" class="painel escondido">
+    <div class="painel-caixa">
+      <form id="form-operador">
+        <h2>Marcar número</h2>
+        <label>Nome
+          <input name="nome" autocomplete="off" required>
+        </label>
+        <label>Números
+          <input name="numeros" autocomplete="off" placeholder="12 ou 12, 15, 20" required>
+        </label>
+        <p class="erro-form escondido" id="erro-form"></p>
+        <div class="acoes">
+          <button type="submit" class="principal">Gerar JSON</button>
+          <button type="button" id="fechar-form">Fechar</button>
+        </div>
+      </form>
+      <div id="resultado" class="escondido">
+        <h2>Trecho para colar</h2>
+        <p class="aviso-form">Dentro dos colchetes do numeros.json. Se já tiver gente na lista, separe com vírgula.</p>
+        <textarea id="trecho" readonly></textarea>
+        <div class="acoes">
+          <button type="button" class="principal" id="copiar-trecho">Copiar</button>
+          <button type="button" id="fechar-trecho">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL = 300;
+    const PRECO = 20;
+    const CHAVE_PIX = "+5585991501333";
+    const marks = new Map();
+
+    const grade = document.getElementById("grade");
+    const lista = document.getElementById("lista");
+    const listaCorpo = document.getElementById("lista-corpo");
+    const contagem = document.getElementById("contagem");
+    const alternar = document.getElementById("alternar");
+    const erro = document.getElementById("erro");
+    const painel = document.getElementById("painel");
+    const formOperador = document.getElementById("form-operador");
+    const resultado = document.getElementById("resultado");
+
+    let mostrandoLista = false;
+
+    function pad(n) {
+      return String(n).padStart(3, "0");
+    }
+
+    function reais(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function escapeHtml(texto) {
+      return texto.replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function ordenados() {
+      return [...marks.entries()].sort((a, b) => a[0] - b[0]);
+    }
+
+    function render() {
+      const ocupados = marks.size;
+      const livres = TOTAL - ocupados;
+      contagem.textContent =
+        livres + " livres · " + ocupados + " comprados · " + reais(ocupados * PRECO);
+      document.getElementById("comprados").textContent = ocupados + " de " + TOTAL;
+
+      grade.innerHTML = "";
+      for (let n = 1; n <= TOTAL; n++) {
+        const celula = document.createElement("div");
+        const nome = marks.get(n) || "";
+        celula.className = "num" + (nome ? " ocupado" : "");
+        celula.innerHTML = '<span class="n">' + pad(n) + "</span>" +
+          (nome ? '<span class="dica-nome">' + escapeHtml(nome) + "</span>" : "");
+        if (nome) {
+          celula.tabIndex = 0;
+          celula.addEventListener("click", () => {
+            const tocado = document.getElementById("tocado");
+            const mesmo = tocado.dataset.n === String(n) && !tocado.classList.contains("escondido");
+            grade.querySelectorAll(".mostra").forEach((el) => el.classList.remove("mostra"));
+            if (mesmo) {
+              tocado.classList.add("escondido");
+              return;
+            }
+            celula.classList.add("mostra");
+            tocado.dataset.n = String(n);
+            tocado.textContent = pad(n) + " · " + nome;
+            tocado.classList.remove("escondido");
+          });
+        }
+        grade.appendChild(celula);
+      }
+
+      if (!ocupados) {
+        listaCorpo.innerHTML = '<p class="vazio">Ninguém comprou ainda.</p>';
+      } else {
+        const linhas = ordenados().map(([n, nome]) =>
+          "<tr><td>" + pad(n) + "</td><td>" + escapeHtml(nome) + "</td></tr>"
+        ).join("");
+        listaCorpo.innerHTML =
+          "<table><thead><tr><th>Número</th><th>Nome</th></tr></thead><tbody>" +
+          linhas + "</tbody></table>";
+      }
+    }
+
+    function mostrar(listaAberta) {
+      mostrandoLista = listaAberta;
+      grade.classList.toggle("escondido", listaAberta);
+      lista.classList.toggle("escondido", !listaAberta);
+      alternar.textContent = listaAberta ? "Ver lista completa" : "Quem já comprou";
+    }
+
+    function aplicarJson(data) {
+      marks.clear();
+      const entradas = Array.isArray(data)
+        ? data.map((item) => [item.numero ?? item.number, item.nome ?? item.name])
+        : Object.entries(data);
+      for (const [numero, nome] of entradas) {
+        const n = Number(numero);
+        if (!Number.isInteger(n) || n < 1 || n > TOTAL || !nome) continue;
+        marks.set(n, String(nome).trim());
+      }
+      render();
+    }
+
+    function lerNumeros(texto) {
+      const partes = texto.split(/[^\d]+/).filter(Boolean);
+      const nums = [];
+      const erros = [];
+      const vistos = new Set();
+      if (!partes.length) erros.push("Informe pelo menos um número.");
+      for (const parte of partes) {
+        const n = Number(parte);
+        if (!Number.isInteger(n) || n < 1 || n > TOTAL) {
+          erros.push(parte + " não entra (vale de 1 a 300).");
+          continue;
+        }
+        if (vistos.has(n)) continue;
+        vistos.add(n);
+        if (marks.has(n)) erros.push(pad(n) + " já está com " + marks.get(n) + ".");
+        else nums.push(n);
+      }
+      return { nums, erros };
+    }
+
+    function abrirPainel() {
+      formOperador.classList.remove("escondido");
+      resultado.classList.add("escondido");
+      document.getElementById("erro-form").classList.add("escondido");
+      painel.classList.remove("escondido");
+      formOperador.elements.nome.focus();
+    }
+
+    function fecharPainel() {
+      painel.classList.add("escondido");
+      formOperador.reset();
+    }
+
+    function copiarPeloCampo(texto) {
+      const campo = document.createElement("textarea");
+      campo.value = texto;
+      campo.setAttribute("readonly", "");
+      campo.style.position = "fixed";
+      campo.style.top = "0";
+      campo.style.left = "0";
+      campo.style.opacity = "0";
+      document.body.appendChild(campo);
+      campo.focus();
+      campo.select();
+      const ok = document.execCommand("copy");
+      campo.remove();
+      if (!ok) return Promise.reject(new Error("copy failed"));
+      return Promise.resolve();
+    }
+
+    function copiarTexto(texto) {
+      if (!(navigator.clipboard && window.isSecureContext)) {
+        return copiarPeloCampo(texto);
+      }
+      const limite = new Promise((_, reject) => {
+        setTimeout(() => reject(new Error("timeout")), 700);
+      });
+      return Promise.race([navigator.clipboard.writeText(texto), limite]).catch(() => copiarPeloCampo(texto));
+    }
+
+    document.getElementById("copiar").addEventListener("click", () => {
+      const botao = document.getElementById("copiar");
+      const aviso = document.getElementById("aviso");
+      copiarTexto(CHAVE_PIX).then(() => {
+        botao.textContent = "Copiada";
+        botao.classList.add("copiado");
+        aviso.textContent = "Chave " + CHAVE_PIX + " na área de transferência.";
+        setTimeout(() => {
+          botao.textContent = "Copiar chave";
+          botao.classList.remove("copiado");
+        }, 2000);
+      }).catch(() => {
+        aviso.textContent = "Não deu para copiar. A chave é " + CHAVE_PIX + ".";
+      });
+    });
+
+    alternar.addEventListener("click", () => mostrar(!mostrandoLista));
+
+    document.addEventListener("keydown", (evento) => {
+      if (evento.ctrlKey && evento.altKey && evento.key.toLowerCase() === "j") {
+        evento.preventDefault();
+        if (painel.classList.contains("escondido")) abrirPainel();
+        else fecharPainel();
+      }
+      if (evento.key === "Escape" && !painel.classList.contains("escondido")) fecharPainel();
+    });
+
+    document.getElementById("fechar-form").addEventListener("click", fecharPainel);
+    document.getElementById("fechar-trecho").addEventListener("click", fecharPainel);
+
+    formOperador.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      const nome = formOperador.elements.nome.value.trim();
+      const lidos = lerNumeros(formOperador.elements.numeros.value);
+      const aviso = document.getElementById("erro-form");
+      if (!nome || lidos.erros.length || !lidos.nums.length) {
+        aviso.textContent = lidos.erros.join(" ") || "Preencha o nome e os números.";
+        aviso.classList.remove("escondido");
+        return;
+      }
+      const trecho = lidos.nums
+        .map((n) => '  { "numero": ' + n + ', "nome": ' + JSON.stringify(nome) + " }")
+        .join(",\n");
+      document.getElementById("trecho").value = trecho;
+      formOperador.classList.add("escondido");
+      resultado.classList.remove("escondido");
+      document.getElementById("trecho").focus();
+      document.getElementById("trecho").select();
+    });
+
+    document.getElementById("copiar-trecho").addEventListener("click", () => {
+      const botao = document.getElementById("copiar-trecho");
+      copiarTexto(document.getElementById("trecho").value).then(() => {
+        botao.textContent = "Copiado";
+        setTimeout(() => { botao.textContent = "Copiar"; }, 2000);
+      });
+    });
+
+    fetch("numeros.json?t=" + Date.now(), { cache: "no-store" })
+      .then((resposta) => {
+        if (!resposta.ok) throw new Error(String(resposta.status));
+        return resposta.json();
+      })
+      .then(aplicarJson)
+      .catch(() => {
+        erro.textContent = "Não consegui ler os números. Confira se o numeros.json está na mesma pasta.";
+        erro.classList.remove("escondido");
+        render();
+      });
+  </script>
+</body>
+</html>
