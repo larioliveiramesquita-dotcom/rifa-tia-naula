@@ -7,5 +7,10 @@
       { "numero": 3, "nome": "Pichico" },  
     { "numero": 5, "nome": "Jefferson Andrade (Gege)" },
   { "numero": 13, "nome": "Jefferson Andrade (Gege)" },
-  { "numero": 18, "nome": "Jefferson Andrade (Gege)" }
+  { "numero": 18, "nome": "Jefferson Andrade (Gege)" },
+      { "numero": 10, "nome": "Larissa Oliveira" },
+  { "numero": 20, "nome": "Larissa Oliveira" },
+  { "numero": 50, "nome": "Larissa Oliveira" },
+  { "numero": 100, "nome": "Larissa Oliveira" },
+  { "numero": 200, "nome": "Larissa Oliveira" }
 ]
