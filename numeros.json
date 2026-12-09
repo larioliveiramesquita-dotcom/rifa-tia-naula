@@ -13,6 +13,14 @@
   { "numero": 50, "nome": "Larissa Oliveira" },
   { "numero": 100, "nome": "Larissa Oliveira" },
   { "numero": 200, "nome": "Larissa Oliveira" },
-      { "numero": 128, "nome": "Silmara" },
-      { "numero": 21, "nome": "Karla Marques" }
+  { "numero": 128, "nome": "Silmara" },
+  { "numero": 21, "nome": "Karla Marques" },
+  { "numero": 85, "nome": "Victoria Pereira (Italo)" },
+  { "numero": 31, "nome": "Clarissa Maria (Italo)" },
+  { "numero": 28, "nome": "Iranilda Cruz" },
+  { "numero": 57, "nome": "Paulo Moreira" },
+  { "numero": 1, "nome": "Tio Raimundinho" },
+  { "numero": 2, "nome": "Tio Raimundinho" },
+  { "numero": 254, "nome": "Wendel Apolônio" }
+    
 ]
